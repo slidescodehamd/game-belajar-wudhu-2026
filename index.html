@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf8f4">
+  <title>Petualangan Wudhu - Game Interaktif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo">💧</div>
+        <div>
+          <h1>Petualangan Wudhu</h1>
+          <p>Simulasi Aksi Wudhu Interaktif</p>
+        </div>
+      </div>
+      <button id="soundButton" class="icon-button" aria-label="Suara">🔊</button>
+    </header>
+
+    <!-- HALAMAN AWAL -->
+    <section id="startScreen" class="screen start-screen">
+      <div class="hero-illustration">
+        <div class="hero-sun">☀️</div>
+        <div class="hero-cloud">☁️</div>
+        <div class="hero-character">🧒🏻</div>
+        <div class="hero-water">💦</div>
+      </div>
+
+      <span class="eyebrow">GAME EDUKASI INTERAKTIF</span>
+      <h2>Ayo Belajar Wudhu!</h2>
+      <p class="intro">
+        Bantu karakter menyelesaikan wudhu dengan urutan yang benar.
+        Pilih bagian tubuh, lalu usap langsung pada karakter sampai bersih.
+      </p>
+
+      <div class="intro-features">
+        <div><span>👆</span><strong>Pilih</strong><small>Urutan wudhu</small></div>
+        <div><span>🫧</span><strong>Usap</strong><small>3 kali basuhan</small></div>
+        <div><span>💧</span><strong>Hemat</strong><small>Gunakan air bijak</small></div>
+      </div>
+
+      <div class="rules-box">
+        <strong>📖 Cara bermain</strong>
+        <p>1. Pilih anggota wudhu yang sesuai urutan.</p>
+        <p>2. Usap area tubuh yang menyala sebanyak tiga kali.</p>
+        <p>3. Selesaikan semua tahap dan kumpulkan bintang!</p>
+      </div>
+
+      <button id="startButton" class="primary-button">
+        MULAI BERMAIN <span>➜</span>
+      </button>
+      <p class="muted-note">Dapat dimainkan dengan mouse maupun layar sentuh.</p>
+    </section>
+
+    <!-- HALAMAN PERMAINAN -->
+    <section id="gameScreen" class="screen game-screen hidden">
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>⏱️ WAKTU</span>
+          <strong id="timer">00:00</strong>
+        </div>
+        <div class="stat-card">
+          <span>⭐ SKOR</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>🔥 COMBO</span>
+          <strong id="combo">0x</strong>
+        </div>
+        <div class="stat-card">
+          <span>❤️ NYAWA</span>
+          <strong id="lives">❤️❤️❤️</strong>
+        </div>
+      </div>
+
+      <div class="water-card">
+        <div class="water-card-heading">
+          <div>
+            <strong>💧 METERAN HEMAT AIR</strong>
+            <small id="waterMessage">Gunakan air secukupnya.</small>
+          </div>
+          <strong id="waterValue">100%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="waterBar" class="progress-fill water-fill"></div>
+        </div>
+      </div>
+
+      <div class="game-grid">
+
+        <!-- AREA KARAKTER -->
+        <section class="character-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">AREA SIMULASI</span>
+              <h2>Tempat Wudhu</h2>
+            </div>
+            <span class="live-label"><span></span> LIVE</span>
+          </div>
+
+          <div class="scene" id="scene">
+
+            <div class="scene-decoration decoration-one">☁️</div>
+            <div class="scene-decoration decoration-two">☀️</div>
+
+            <div class="speech-bubble" id="speechBubble">
+              <strong id="characterName">Hamdani</strong>
+              <p id="characterSpeech">Halo! Yuk, kita mulai wudhu!</p>
+            </div>
+
+            <div class="character-wrap" id="characterWrap">
+              <svg id="character" viewBox="0 0 340 440"
+                   aria-label="Karakter anak muslim untuk simulasi wudhu">
+
+                <defs>
+                  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f7d0ac"/>
+                    <stop offset="100%" stop-color="#dfa17d"/>
+                  </linearGradient>
+                  <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#62c4a9"/>
+                    <stop offset="100%" stop-color="#218b79"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Kepala -->
+                <ellipse cx="170" cy="108" rx="61" ry="68" fill="url(#skin)"/>
+
+                <!-- Peci -->
+                <path d="M111 84 Q170 14 229 84 L220 96 Q170 76 120 96Z"
+                      fill="#205c52"/>
+                <path d="M120 86 Q170 67 220 86"
+                      fill="none" stroke="#e6c36d" stroke-width="5"/>
+
+                <!-- Telinga -->
+                <g id="earZone" class="body-zone">
+                  <ellipse cx="108" cy="115" rx="12" ry="18" fill="#e9b28d"/>
+                  <ellipse cx="232" cy="115" rx="12" ry="18" fill="#e9b28d"/>
+                  <path d="M108 107 Q116 114 108 123 M232 107 Q224 114 232 123"
+                        fill="none" stroke="#b8795f" stroke-width="3"/>
+                </g>
+
+                <!-- Wajah -->
+                <g id="faceZone" class="body-zone">
+                  <g id="normalEyes">
+                    <ellipse cx="148" cy="112" rx="5" ry="7" fill="#49352d"/>
+                    <ellipse cx="192" cy="112" rx="5" ry="7" fill="#49352d"/>
+                  </g>
+                  <g id="happyEyes" class="hidden">
+                    <path d="M140 112 Q148 104 156 112 M184 112 Q192 104 200 112"
+                          fill="none" stroke="#49352d" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <g id="sadEyes" class="hidden">
+                    <path d="M140 108 L156 115 M184 115 L200 108"
+                          stroke="#49352d" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <ellipse cx="170" cy="129" rx="4" ry="6" fill="#c88569"/>
+                  <path id="mouthExpression"
+                        d="M151 141 Q170 155 189 141"
+                        fill="none" stroke="#a65350"
+                        stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Leher -->
+                <rect x="153" y="164" width="34" height="26" rx="9" fill="url(#skin)"/>
+
+                <!-- Badan -->
+                <path d="M117 185 Q170 169 223 185 L246 323 Q170 341 94 323Z"
+                      fill="url(#shirt)" stroke="#20776b" stroke-width="3"/>
+                <path d="M150 186 L170 210 L190 186"
+                      fill="none" stroke="#e8c36f" stroke-width="4"/>
+
+                <!-- Lengan -->
+                <g id="armZone" class="body-zone">
+                  <path d="M117 194 Q96 198 86 231 L64 291 Q57 307 73 315 Q89 319 97 299 L132 233Z"
+                        fill="url(#skin)" stroke="#bd896b" stroke-width="2"/>
+                  <path d="M223 194 Q244 198 254 231 L276 291 Q283 307 267 315 Q251 319 243 299 L208 233Z"
+                        fill="url(#skin)" stroke="#bd896b" stroke-width="2"/>
+                </g>
+
+                <!-- Telapak tangan -->
+                <g id="handZone" class="body-zone">
+                  <ellipse cx="71" cy="321" rx="18" ry="21" fill="url(#skin)"/>
+                  <ellipse cx="269" cy="321" rx="18" ry="21" fill="url(#skin)"/>
+                </g>
+
+                <!-- Kaki -->
+                <g id="footZone" class="body-zone">
+                  <path d="M112 320 L112 390 Q112 410 139 410 L156 410 Q165 410 161 397 L151 320Z"
+                        fill="url(#skin)" stroke="#bd896b" stroke-width="2"/>
+                  <path d="M188 320 L179 397 Q175 410 184 410 L201 410 Q228 410 228 390 L228 320Z"
+                        fill="url(#skin)" stroke="#bd896b" stroke-width="2"/>
+                  <ellipse cx="136" cy="409" rx="27" ry="10" fill="#dca17b"/>
+                  <ellipse cx="204" cy="409" rx="27" ry="10" fill="#dca17b"/>
+                </g>
+
+                <!-- Mulut dan hidung -->
+                <g id="mouthZone" class="body-zone">
+                  <path d="M155 131 Q170 136 185 131"
+                        fill="none" stroke="#b45d56" stroke-width="3"/>
+                </g>
+
+                <!-- Kepala untuk interaksi -->
+                <g id="headZone" class="body-zone">
+                  <path d="M113 83 Q170 17 227 83"
+                        fill="none" stroke="#e6c36d" stroke-width="8"
+                        stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="faucet">
+              <div class="faucet-pipe"></div>
+              <div class="faucet-neck"></div>
+              <div class="faucet-handle">◉</div>
+              <div id="waterStream" class="water-stream hidden"></div>
+            </div>
+
+            <div id="sparkleLayer" class="sparkle-layer"></div>
+            <div class="basin"></div>
+            <div class="scene-floor"></div>
+
+            <div id="sceneHint" class="scene-hint">
+              Pilih bagian tubuh untuk memulai.
+            </div>
+          </div>
+
+          <!-- PROGRES BASUHAN -->
+          <div class="wash-card">
+            <div class="wash-card-top">
+              <div>
+                <span class="eyebrow">PROGRES BASUHAN</span>
+                <h3 id="selectedPart">Belum memilih bagian</h3>
+              </div>
+              <strong id="washPercent">0%</strong>
+            </div>
+
+            <div class="progress-track wash-track">
+              <div id="washBar" class="progress-fill clean-fill"></div>
+            </div>
+
+            <div class="wash-details">
+              <span id="washCounter">0 dari 3 usapan</span>
+              <span id="washInstruction">Pilih bagian tubuh terlebih dahulu.</span>
+            </div>
+
+            <div class="wash-pips" id="washPips">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- PROGRES URUTAN DI BAWAH KARAKTER -->
+          <div class="journey-card">
+            <div class="journey-heading">
+              <div>
+                <span class="eyebrow">PERJALANAN WUDHU</span>
+                <h3>Progres Tahapan</h3>
+              </div>
+              <strong id="journeyCount">0/7</strong>
+            </div>
+
+            <div class="journey-track">
+              <div id="journeyBar" class="journey-fill"></div>
+            </div>
+
+            <div class="journey-steps" id="journeySteps"></div>
+
+            <div class="journey-caption">
+              <span class="caption-dot"></span>
+              <span id="journeyMessage">Tahap pertama menunggumu.</span>
+            </div>
+          </div>
+
+          <!-- EDUKASI -->
+          <div id="educationBox" class="education-box hidden">
+            <div class="education-icon" id="educationIcon">📖</div>
+            <div class="education-content">
+              <span>TAHUKAH KAMU?</span>
+              <h3 id="educationTitle">Informasi Wudhu</h3>
+              <p id="educationText"></p>
+            </div>
+            <button id="nextStageButton" class="next-button">LANJUT ➜</button>
+          </div>
+
+        </section>
+
+        <!-- PANEL PILIHAN -->
+        <aside class="action-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">PILIH AKSI</span>
+              <h2>Anggota Wudhu</h2>
+            </div>
+            <span class="shuffle-label">🎲</span>
+          </div>
+
+          <p class="panel-description">
+            Pilih anggota sesuai urutan. Pilihan akan diacak agar kamu lebih teliti.
+          </p>
+
+          <div class="current-task">
+            <span>🎯 TUGAS SEKARANG</span>
+            <strong id="currentTask">Menunggu pilihanmu</strong>
+            <small id="currentTaskHint">Pilih anggota wudhu pertama.</small>
+          </div>
+
+          <div id="actionList" class="action-list"></div>
+
+          <div class="character-response">
+            <div class="response-avatar">🧒🏻</div>
+            <div>
+              <strong>Pesan dari Hamdani</strong>
+              <p id="sideMessage">Aku siap belajar wudhu bersamamu!</p>
+            </div>
+          </div>
+
+          <div class="tip-card">
+            <span>💡</span>
+            <div>
+              <strong>Ingat!</strong>
+              <p>Air adalah nikmat. Gunakan secukupnya dan jangan berlebihan.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+      <div class="game-bottom">
+        <div>
+          <span>PROGRES KESELURUHAN</span>
+          <strong id="overallPercent">0% selesai</strong>
+        </div>
+        <button id="quitButton" class="quit-button">Keluar</button>
+      </div>
+    </section>
+
+    <!-- HASIL -->
+    <section id="endScreen" class="screen end-screen hidden">
+      <div class="result-character" id="resultCharacter">🏆</div>
+      <span class="eyebrow">HASIL PERMAINAN</span>
+      <h2 id="resultTitle">Masyaallah, Hebat!</h2>
+      <p id="resultDescription">Kamu berhasil menyelesaikan simulasi wudhu.</p>
+
+      <div class="stars" id="resultStars">⭐⭐⭐</div>
+
+      <div class="result-grid">
+        <div><span>⭐ SKOR AKHIR</span><strong id="finalScore">0</strong></div>
+        <div><span>💧 SISA AIR</span><strong id="finalWater">100%</strong></div>
+        <div><span>⏱️ WAKTU</span><strong id="finalTime">00:00</strong></div>
+        <div><span>🔥 COMBO TERBAIK</span><strong id="finalCombo">0x</strong></div>
+      </div>
+
+      <div class="result-message" id="resultMessage">
+        Terus belajar agar wudhumu semakin tertib.
+      </div>
+
+      <button id="restartButton" class="primary-button">🔄 MAIN LAGI</button>
+    </section>
+
+    <footer class="footer">
+      <span>💧 Petualangan Wudhu</span>
+      <span>Belajar • Bermain • Beribadah</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
